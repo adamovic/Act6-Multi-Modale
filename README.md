@@ -14,12 +14,13 @@ Projet académique d'adaptation supervisée de **Qwen/Qwen2.5-1.5B-Instruct** po
 
 1. [Présentation et problématique](#présentation-et-problématique)
 2. [Architecture et technologies](#architecture-et-technologies)
-3. [Données](#données)
-4. [Baseline et fine-tuning](#baseline-et-fine-tuning)
-5. [Résultats et limites](#résultats-et-limites)
-6. [Fusion et démonstration](#fusion-et-démonstration)
-7. [Installation et utilisation](#installation-et-utilisation)
-8. [Difficultés et perspectives](#difficultés-et-perspectives)
+3. [Démonstration visuelle](#démonstration-visuelle)
+4. [Données](#données)
+5. [Baseline et fine-tuning](#baseline-et-fine-tuning)
+6. [Résultats et limites](#résultats-et-limites)
+7. [Fusion et démonstration](#fusion-et-démonstration)
+8. [Installation et utilisation](#installation-et-utilisation)
+9. [Difficultés et perspectives](#difficultés-et-perspectives)
 
 ## Présentation et problématique
 
@@ -56,6 +57,35 @@ flowchart LR
 
 PyTorch exécute le modèle, Transformers charge le modèle et son tokenizer, Datasets lit les exemples, TRL réalise le SFT et PEFT implémente LoRA. Matplotlib représente les distributions et la loss. Le chat template du tokenizer formate les conversations. LoRA apprend des matrices de faible rang en gardant la plupart des poids gelés ; QLoRA ajoute une quantification du modèle de base, mais n'est pas configuré dans ce notebook.
 
+## Démonstration visuelle
+
+> **Périmètre vérifié.** Le projet ne comporte actuellement ni application web de classification, ni formulaire de saisie, ni sélecteur de modèle, ni tableau de bord. Son interface existante est un notebook Jupyter. Les captures ci-dessous montrent ce notebook réellement ouvert dans JupyterLab ; elles ne montrent pas une nouvelle exécution de l’entraînement ou des modèles. La résolution est celle fournie par le navigateur disponible.
+
+### Figure 1 - Présentation du notebook dans JupyterLab
+
+<img src="docs/screenshots/01_notebook_presentation.jpg" alt="Notebook de classification ouvert dans JupyterLab" width="800">
+
+**Interface et objectif.** Le notebook principal présente la classification de tâches et les étapes du fine-tuning. L’utilisateur navigue entre les cellules de texte et de code pour suivre l’expérience. L’illustration visible appartient au notebook fourni. **Action réalisée :** ouverture locale de `finetune_classification.ipynb` dans JupyterLab. Cette capture documente la navigation, pas une prédiction en cours.
+
+### Figure 2 - Configuration LoRA
+
+<img src="docs/screenshots/02_configuration_lora.jpg" alt="Tableau des paramètres LoRA dans JupyterLab" width="800">
+
+**Interface et objectif.** La section « Configuration LoRA » explique le rang, le facteur alpha, le dropout et les couches ciblées. **Action réalisée :** navigation vers la section 7 du notebook. La configuration affichée est `r=16`, `lora_alpha=32`, `lora_dropout=0.05` et `target_modules=all-linear` ; elle décrit l’expérience, sans prouver qu’un entraînement a été exécuté lors de cette visite.
+
+### Scénarios enregistrés dans le notebook
+
+Les exemples suivants sont des **sorties historiques enregistrées** dans les cellules du notebook, et non des tests relancés pour ce rapport. Les valeurs sont celles affichées par le modèle LoRA lors de cette exécution antérieure ; la validité JSON ne démontre pas à elle seule la qualité de la classification.
+
+| Description | Réponse historique LoRA | Lecture |
+|---|---|---|
+| Corriger le bug d’affichage du panier sur iPhone | `{"categorie": "bug", "priorite": "basse", "bloquant": false}` | La catégorie correspond au problème signalé ; la priorité dépend du contexte métier. |
+| Préparer la présentation pour le comité de direction de mardi | `{"categorie": "redaction", "priorite": "moyenne", "bloquant": false}` | L’interprétation comme travail de rédaction est plausible, sans indication d’un blocage. |
+| Mettre à jour le certificat SSL qui expire ce soir | `{"categorie": "administratif", "priorite": "basse", "bloquant": true}` | Le caractère bloquant peut se comprendre, mais la catégorie et la faible priorité méritent une vérification humaine. |
+| Quel temps fera-t-il demain à Casablanca ? | `{"categorie": "autre", "priorite": "basse", "bloquant": false}` | La catégorie `autre` convient à une demande hors sujet ; cela ne teste pas le traitement d’une entrée vide. |
+
+Les scénarios d’urgence bloquante, de maintenance, d’amélioration et d’entrée invalide ne peuvent pas être testés à nouveau ici : les poids du modèle de base, l’adaptateur et le modèle fusionné ne sont pas disponibles localement, et les dépendances d’entraînement ne sont pas toutes installées. Il n’existe pas d’interface graphique de saisie ou de gestion d’erreur à capturer. Les prédictions historiques ci-dessus restent accessibles dans le notebook et ne doivent pas être présentées comme des mesures nouvellement produites.
+
 ## Données
 
 Chaque ligne JSONL contient les rôles `system`, `user`, `assistant`. La réponse de l'assistant est elle-même une chaîne JSON. L'audit exécuté vérifie le schéma, les valeurs, les doublons par description normalisée et les descriptions identiques entre jeux.
@@ -71,7 +101,7 @@ L'absence de fuite exacte ne garantit pas l'absence de paraphrases. Les huit cat
 
 ![Distribution des catégories dans les deux jeux](results/figures/distribution_categories.png)
 
-**Figure 1 — Distribution des catégories.** Graphique généré à partir des données locales par `src/audit_data.py` ; la faible taille de l'échantillon limite les conclusions.
+**Figure 3 — Distribution des catégories.** Graphique généré à partir des données locales par `src/audit_data.py` ; la faible taille de l'échantillon limite les conclusions.
 
 ## Baseline et fine-tuning
 
@@ -141,7 +171,7 @@ Sur Colab, activer un GPU, téléverser les deux JSONL à la racine de la sessio
 ## Difficultés et perspectives
 
 - Le poste d'audit dispose de Python 3.14 et de PyTorch CPU, sans CUDA ; `datasets`, `peft` et `trl` y sont absents. L'exécution complète n'a pas été possible dans ces conditions.
-- Les sorties des notebooks sont historiques, pas des captures faites pendant cet audit. Aucune capture d'écran n'a été ajoutée.
+- Les sorties du notebook sont historiques. Les deux captures réalisées dans JupyterLab montrent la navigation et la configuration, pas une nouvelle exécution de l'entraînement.
 - Prévoir un jeu de test indépendant plus grand, plus équilibré et représentatif ; mesurer precision, recall, F1 et latence, sauvegarder les prédictions et tracer les matrices de confusion.
 - Renforcer la validation JSON : clés exactes, types et valeurs autorisées ; fixer les versions et tester une configuration GPU reproductible.
 - L'adaptateur et le modèle fusionné doivent être régénérés par l'entraînement avant utilisation ; ne pas publier leurs poids volumineux dans Git.
