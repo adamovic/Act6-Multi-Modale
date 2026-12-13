@@ -1,0 +1,16 @@
+.venv/
+venv/
+__pycache__/
+.ipynb_checkpoints/
+.env
+.env.*
+!.env.example
+*.pyc
+checkpoints/
+adaptateur/
+modele_fusionne/
+models/
+*.safetensors
+*.bin
+*.pt
+*.pth

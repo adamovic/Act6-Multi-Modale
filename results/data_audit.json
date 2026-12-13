@@ -1,0 +1,54 @@
+{
+  "train.jsonl": {
+    "valid_rows": 24,
+    "issues": [],
+    "duplicate_descriptions": 0,
+    "distribution": {
+      "bloquant": {
+        "true": 4,
+        "false": 20
+      },
+      "categorie": {
+        "administratif": 4,
+        "bug": 3,
+        "autre": 2,
+        "analyse_donnees": 3,
+        "redaction": 3,
+        "developpement": 3,
+        "support_client": 3,
+        "reunion": 3
+      },
+      "priorite": {
+        "haute": 7,
+        "moyenne": 8,
+        "basse": 9
+      }
+    }
+  },
+  "val.jsonl": {
+    "valid_rows": 7,
+    "issues": [],
+    "duplicate_descriptions": 0,
+    "distribution": {
+      "bloquant": {
+        "false": 6,
+        "true": 1
+      },
+      "categorie": {
+        "developpement": 1,
+        "bug": 1,
+        "redaction": 1,
+        "analyse_donnees": 1,
+        "administratif": 1,
+        "support_client": 1,
+        "autre": 1
+      },
+      "priorite": {
+        "moyenne": 3,
+        "haute": 2,
+        "basse": 2
+      }
+    }
+  },
+  "shared_descriptions": 0
+}
