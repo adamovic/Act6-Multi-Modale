@@ -145,3 +145,7 @@ Sur Colab, activer un GPU, téléverser les deux JSONL à la racine de la sessio
 - Prévoir un jeu de test indépendant plus grand, plus équilibré et représentatif ; mesurer precision, recall, F1 et latence, sauvegarder les prédictions et tracer les matrices de confusion.
 - Renforcer la validation JSON : clés exactes, types et valeurs autorisées ; fixer les versions et tester une configuration GPU reproductible.
 - L'adaptateur et le modèle fusionné doivent être régénérés par l'entraînement avant utilisation ; ne pas publier leurs poids volumineux dans Git.
+
+## Compte rendu PDF
+
+Le [compte rendu académique au format PDF](output/pdf/Compte_rendu_Fine_tuning_LoRA.pdf) présente la méthodologie, l'audit des données et les résultats historiques, avec leurs limites.
